@@ -1,0 +1,123 @@
+{
+  "workType": "practice",
+  "releaseId": "OIYH7O",
+  "student": "Абдуллаев Билол",
+  "group": "9/2-РПО-25/3",
+  "version": "Mark 2.03 · 1.0 · OIYH7O",
+  "startedAt": "2026-12-03T20:39:35.109075+03:00",
+  "updatedAt": "2026-12-03T20:39:40.4548134+03:00",
+  "tasks": {
+    "1.1": {
+      "code": "#include \u003ciostream\u003e\n#include \u003cmap\u003e\n#include \u003cstring\u003e\n#include \u003cvector\u003e\nusing namespace std;\n\nusing Action = int (*)(int);\n\nint drop(int x) { return x \u003e 0 ? x - 1 : 0; }\nint repair(int x) { return x + 2; }\nint sleep(int x) { return x; }\n\nAction select(const string\u0026 mode) {\n    static const map\u003cstring, Action\u003e actions = {\n        {\"drop\", drop}, {\"repair\", repair}, {\"sleep\", sleep}};\n    auto it = actions.find(mode);\n    if (it != actions.end()) return it-\u003esecond;\n    return nullptr;\n}\n\nint main() {\n    string mode;\n    int n = 0;\n    cin \u003e\u003e mode \u003e\u003e n;\n    vector\u003cint\u003e v(n);\n    for (int i = 0; i \u003c n; ++i) cin \u003e\u003e v[i];\n\n    Action action = select(mode);\n    if (!action) {\n        cout \u003c\u003c \"Undefined\\n\";\n        return 0;\n    }\n\n    int sum = 0;\n    for (auto it = v.begin(); it != v.end(); ++it) {\n        *it = action(*it);\n        sum += *it;\n    }\n\n    if (v.empty()) {\n        cout \u003c\u003c \"Empty\\n\";\n    } else {\n        for (auto it = v.begin(); it != v.end(); ++it) {\n            if (it != v.begin()) cout \u003c\u003c ' ';\n            cout \u003c\u003c *it;\n        }\n        cout \u003c\u003c '\\n';\n    }\n    cout \u003c\u003c sum \u003c\u003c '\\n';\n    return 0;\n}",
+      "result": {
+        "status": "passed",
+        "message": "Все проверки пройдены.",
+        "codeHash": "f85c981af408901f4c3300a12c71d342474927d014235ddc9422392c2fa63874",
+        "compiler": "gcc",
+        "standard": "c++20",
+        "compilation": "",
+        "cases": [
+          {
+            "name": "Наташа, мы всё уронили",
+            "input": "drop 5 3 0 1 4 2\n",
+            "expected": "2 0 0 3 1\n6\n",
+            "actual": "2 0 0 3 1\r\n6\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 65,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Ремонт",
+            "input": "repair 3 0 3 10\n",
+            "expected": "2 5 12\n19\n",
+            "actual": "2 5 12\r\n19\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 16,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Коты уснули",
+            "input": "sleep 3 1 0 7\n",
+            "expected": "1 0 7\n8\n",
+            "actual": "1 0 7\r\n8\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 15,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Всё уже разбито",
+            "input": "drop 3 0 0 0\n",
+            "expected": "0 0 0\n0\n",
+            "actual": "0 0 0\r\n0\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 14,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Пустая полка",
+            "input": "drop 0\n",
+            "expected": "Empty\n0\n",
+            "actual": "Empty\r\n0\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 14,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Неизвестная команда",
+            "input": "meow 2 4 5\n",
+            "expected": "Undefined\n",
+            "actual": "Undefined\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 14,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Неизвестная команда и пустая полка",
+            "input": "meow 0\n",
+            "expected": "Undefined\n",
+            "actual": "Undefined\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 15,
+            "message": "Проверка пройдена."
+          },
+          {
+            "name": "Один предмет",
+            "input": "repair 1 100\n",
+            "expected": "102\n102\n",
+            "actual": "102\r\n102\r\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 14,
+            "message": "Проверка пройдена."
+          }
+        ],
+        "durationMs": 3505,
+        "checkedAt": "2026-12-03T20:39:36.9477869+03:00"
+      },
+      "updatedAt": "2026-12-03T20:39:40.4548134+03:00"
+    }
+  }
+}
