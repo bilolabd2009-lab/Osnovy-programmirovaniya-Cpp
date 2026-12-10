@@ -7,9 +7,6 @@
 | № | Папка | Тема | Что сохранять |
 |---|---|---|---|
 | 01 | [01-hello-cpp](01-hello-cpp/README.md) | Первая программа и вывод в консоль | `main.cpp`, `report.md`, файлы проекта при использовании |
-| 06 | [06-irrigation-valve](06-irrigation-valve/main.cpp) | Практика 6: управление клапаном полива | `main.cpp` |
-| 07 | [07-natasha-we-dropped-everything](07-natasha-we-dropped-everything/report.md) | «Наташа, мы всё уронили!» — действия через указатели на функции | `task_*/main.cpp`, `report.md` |
-| 08 | [08-function-pointers-callback](08-function-pointers-callback/report.md) | Указатели на функции и callback | `task_*/main.cpp`, `report.md` |
 
 Первая работа — стартовый пример для знакомства с репозиторием.
 Преподаватель дополняет таблицу по мере выдачи заданий.
